@@ -32,7 +32,7 @@ textarea{width:100%;min-height:120px;background:#0f0c0e;color:var(--fg);border:1
 textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .count{color:var(--muted);font-size:.8em;text-align:right;margin:4px 0 0}
 .err{color:var(--err);font-size:.88em;margin:10px 0 0;min-height:1.2em}
-button{display:block;width:100%;border:0;border-radius:12px;padding:16px 14px;margin:22px 0 0;background:var(--btn);color:var(--btn-fg);font:inherit;font-weight:700;font-size:1.06em;cursor:pointer}
+button,.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box;width:100%;border:0;border-radius:12px;padding:16px 14px;margin:22px 0 0;background:var(--btn);color:var(--btn-fg);font:inherit;font-weight:700;font-size:1.06em;cursor:pointer}
 .hidden{display:none}
 .center{text-align:center}
 .spinner{width:38px;height:38px;border:3px solid var(--rule);border-top-color:var(--accent);border-radius:50%;margin:40px auto 16px;animation:spin 1s linear infinite}
@@ -104,7 +104,7 @@ pre{white-space:pre-wrap;background:#0f0c0e;border:1px solid var(--rule);border-
   </ol>
   <pre id="summary"></pre>
   <p class="copied" id="copied"></p>
-  <button id="go" type="button">回答をコピーして、日程を選ぶ</button>
+  <a id="go" class="btn" href="https://timerex.net/s/cxxlcool_b6a7/6854761a">回答をコピーして、日程を選ぶ</a>
   <p class="note center" style="margin-top:14px">締めは、LINEに登録してから24時間です。</p>
 </section>
 
@@ -143,27 +143,19 @@ pre{white-space:pre-wrap;background:#0f0c0e;border:1px solid var(--rule);border-
       $("result").classList.remove("hidden");
     }, 1800);
   });
-  function done(){
-    $("copied").textContent = "コピーしました。日程のページを開きます…";
-    setTimeout(function(){ window.location.href = TIMEREX; }, 700);
-  }
+  // 押したら必ずTimeRexへ進む（リンクの既定の動き）。その前に回答をコピーしておく
   $("go").addEventListener("click", function(){
     var text = summaryText();
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function(){ fallback(text); });
-        return;
-      }
-    } catch (e) {}
-    fallback(text);
-  });
-  function fallback(text){
     var ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
     document.body.removeChild(ta);
-    done();
-  }
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text); } catch (e) {}
+    }
+  });
 })();
 </script>
 </body>

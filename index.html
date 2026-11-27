@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>審査会の前に｜秘密のコミュニティ</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --bg:#0d0b0c; --card:#17131a; --fg:#f3eeee; --muted:#a59ba0; --rule:#2e272c;
+  --accent:#c9a6ae; --btn:#f3eeee; --btn-fg:#120f11; --err:#e38b8b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);overflow-x:hidden}
+body{
+  font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  font-size:17px;line-height:1.9;letter-spacing:.03em;font-feature-settings:"palt" 1;
+}
+main{max-width:34em;margin:0 auto;padding:40px 16px 80px}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.eyebrow{color:var(--accent);font-size:.82em;letter-spacing:.2em;margin:0 0 6px}
+h1{font-size:1.75em;line-height:1.45;margin:0 0 18px;font-weight:700}
+.lead{margin:0 0 8px}
+.note{color:var(--muted);font-size:.86em;margin:0 0 28px}
+.q{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 16px;margin:0 0 18px}
+.qno{color:var(--accent);font-size:.8em;letter-spacing:.15em;margin:0}
+.qt{font-weight:700;margin:2px 0 12px;line-height:1.6}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--rule);border-radius:10px;margin:0 0 8px;cursor:pointer;line-height:1.6}
+.opt input{margin-top:.35em;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){border-color:var(--accent);background:#221b20}
+textarea{width:100%;min-height:120px;background:#0f0c0e;color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:12px;font:inherit;line-height:1.7;resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.count{color:var(--muted);font-size:.8em;text-align:right;margin:4px 0 0}
+.err{color:var(--err);font-size:.88em;margin:10px 0 0;min-height:1.2em}
+button{display:block;width:100%;border:0;border-radius:12px;padding:16px 14px;margin:22px 0 0;background:var(--btn);color:var(--btn-fg);font:inherit;font-weight:700;font-size:1.06em;cursor:pointer}
+.hidden{display:none}
+.center{text-align:center}
+.spinner{width:38px;height:38px;border:3px solid var(--rule);border-top-color:var(--accent);border-radius:50%;margin:40px auto 16px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pass{font-size:1.5em;font-weight:700;margin:10px 0 6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 2.2em}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.15em;width:1.6em;height:1.6em;border-radius:50%;background:var(--accent);color:var(--btn-fg);font-size:.85em;font-weight:700;display:flex;align-items:center;justify-content:center}
+pre{white-space:pre-wrap;background:#0f0c0e;border:1px solid var(--rule);border-radius:10px;padding:12px;font:inherit;font-size:.9em;line-height:1.7;margin:0}
+.copied{color:var(--accent);font-size:.88em;margin:8px 0 0;min-height:1.2em}
+</style>
+</head>
+<body>
+<main>
+
+<section id="form">
+  <p class="eyebrow">LINE登録者限定</p>
+  <h1 class="mincho">審査会の前に<br>意気込みを聞かせてください</h1>
+  <p class="lead">日程を選ぶ前に、3つの質問と意気込みを書いてください。1分で終わります。</p>
+  <p class="note">ここで書いた内容は、審査会の前に必ず読みます。</p>
+
+  <div class="q">
+    <p class="qno">Q1</p>
+    <p class="qt">今の状況に一番近いものはどれですか？</p>
+    <label class="opt"><input type="radio" name="q1" value="彼女がいる"><span>彼女がいる</span></label>
+    <label class="opt"><input type="radio" name="q1" value="気になる女の子がいる"><span>気になる女の子がいる</span></label>
+    <label class="opt"><input type="radio" name="q1" value="会えるが、その先が続かない"><span>会えるが、その先が続かない</span></label>
+    <label class="opt"><input type="radio" name="q1" value="女の子との接点がほとんどない"><span>女の子との接点がほとんどない</span></label>
+  </div>
+
+  <div class="q">
+    <p class="qno">Q2</p>
+    <p class="qt">コミュニティで一番手に入れたいものはどれですか？</p>
+    <label class="opt"><input type="radio" name="q2" value="女の子が離れていかない関係"><span>女の子が離れていかない関係</span></label>
+    <label class="opt"><input type="radio" name="q2" value="付き合うまでの流れ"><span>付き合うまでの流れ</span></label>
+    <label class="opt"><input type="radio" name="q2" value="自分から追わなくていい状態"><span>自分から追わなくていい状態</span></label>
+    <label class="opt"><input type="radio" name="q2" value="表に出ていないグレーなやり方"><span>表に出ていないグレーなやり方</span></label>
+  </div>
+
+  <div class="q">
+    <p class="qno">Q3</p>
+    <p class="qt">コミュニティで聞いた内容は、外に出さないと約束できますか？</p>
+    <label class="opt"><input type="checkbox" id="q3" value="約束する"><span>はい、約束します</span></label>
+  </div>
+
+  <div class="q">
+    <p class="qno">意気込み</p>
+    <p class="qt">なぜ入りたいのか、自分の言葉で書いてください。</p>
+    <textarea id="motive" maxlength="400" placeholder="例：付き合っても3ヶ月で振られるのを、今回で終わらせたい"></textarea>
+    <p class="count"><span id="cnt">0</span>／400字（20字以上）</p>
+  </div>
+
+  <p class="err" id="err"></p>
+  <button id="submit" type="button">回答して、日程を選ぶ</button>
+</section>
+
+<section id="judging" class="hidden center">
+  <div class="spinner"></div>
+  <p>回答をまとめています…</p>
+</section>
+
+<section id="result" class="hidden">
+  <p class="pass center mincho">ありがとうございます</p>
+  <p class="center note">最後に、審査会の日程を選んでください。</p>
+  <ol class="steps">
+    <li>下のボタンを押すと、回答がコピーされて、日程を選ぶページが開きます。</li>
+    <li>空いている日時を1つ選んでください。</li>
+    <li>入力欄に、コピーした回答を貼り付けて予約してください。</li>
+  </ol>
+  <pre id="summary"></pre>
+  <p class="copied" id="copied"></p>
+  <button id="go" type="button">回答をコピーして、日程を選ぶ</button>
+  <p class="note center" style="margin-top:14px">締めは、LINEに登録してから24時間です。</p>
+</section>
+
+</main>
+<script>
+(function(){
+  var TIMEREX = "https://timerex.net/s/cxxlcool_b6a7/6854761a";
+  var $ = function(id){ return document.getElementById(id); };
+  var motive = $("motive");
+  motive.addEventListener("input", function(){ $("cnt").textContent = motive.value.length; });
+  function val(name){
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+  function summaryText(){
+    return "【意気込み】\n" +
+      "Q1 今の状況：" + val("q1") + "\n" +
+      "Q2 手に入れたいもの：" + val("q2") + "\n" +
+      "Q3 秘密を守る：約束する\n" +
+      "意気込み：" + motive.value.trim();
+  }
+  $("submit").addEventListener("click", function(){
+    var msg = "";
+    if (!val("q1")) msg = "Q1を選んでください。";
+    else if (!val("q2")) msg = "Q2を選んでください。";
+    else if (!$("q3").checked) msg = "Q3の約束にチェックを入れてください。";
+    else if (motive.value.trim().length < 20) msg = "意気込みを20字以上で書いてください。";
+    $("err").textContent = msg;
+    if (msg) return;
+    $("form").classList.add("hidden");
+    $("judging").classList.remove("hidden");
+    window.scrollTo(0, 0);
+    setTimeout(function(){
+      $("judging").classList.add("hidden");
+      $("summary").textContent = summaryText();
+      $("result").classList.remove("hidden");
+    }, 1800);
+  });
+  function done(){
+    $("copied").textContent = "コピーしました。日程のページを開きます…";
+    setTimeout(function(){ window.location.href = TIMEREX; }, 700);
+  }
+  $("go").addEventListener("click", function(){
+    var text = summaryText();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(text); });
+        return;
+      }
+    } catch (e) {}
+    fallback(text);
+  });
+  function fallback(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+})();
+</script>
+</body>
+</html>
